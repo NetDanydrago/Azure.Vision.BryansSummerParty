@@ -1,0 +1,124 @@
+@page "/studentform"
+@using BlazorBarcodeScanner.ZXing.JS 
+
+<PageTitle>Formulario de Estudiante</PageTitle>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h3>Formulario de Registro de Estudiante</h3>
+            
+            <EditForm Model="@StudentModel" OnValidSubmit="() => {}">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <div class="mb-3">
+                    <label for="matricula" class="form-label">Matrícula</label>
+                    <InputText id="matricula" class="form-control" @bind-Value="StudentModel.Enrollment" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="noSS" class="form-label">No. S.S.</label>
+                    <InputText id="noSS" class="form-control" @bind-Value="StudentModel.NoSS" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="carrera" class="form-label">Carrera</label>
+                    <InputText id="carrera" class="form-control" @bind-Value="StudentModel.Career" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="alumno" class="form-label">Alumno(a)</label>
+                    <InputText id="alumno" class="form-control" @bind-Value="StudentModel.StudentName" />
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </EditForm>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Capturar Documento</h5>
+                </div>
+                <div class="card-body">
+                    @if (!ShowCamera)
+                    {
+                        <button class="btn btn-success w-100 mb-3" @onclick="() => {  ShowCamera = true; ErrorMessage = string.Empty;}">
+                            <i class="fas fa-camera"></i> Tomar Foto del Documento
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="mb-3">
+                            <BarcodeReader @ref="BarcodeReader"
+                                          Title="Escanear Documento"
+                                          StartCameraAutomatically="true"
+                                          ShowStart="false"
+                                          ShowReset="false"
+                                          ShowStop="false"
+                                          ShowToggleTorch="false"
+                                          ShowVideoDeviceList="false"
+                                          VideoWidth="300"
+                                          VideoHeight="300"/>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary flex-fill" @onclick="CapturePhoto">
+                                Capturar Imagen
+                            </button>
+                            <button class="btn btn-danger flex-fill" @onclick="() => { ShowCamera = false; }">
+                                Cancelar
+                            </button>
+                        </div>
+                    }
+
+                    @if (IsProcessing)
+                    {
+                        <div class="d-flex justify-content-center mt-3">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Procesando...</span>
+                            </div>
+                        </div>
+                        <p class="text-center mt-2">Procesando documento...</p>
+                    }
+
+                    @if (!string.IsNullOrEmpty(ProcessingMessage))
+                    {
+                        <div class="alert alert-info mt-3">
+                            @ProcessingMessage
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(ErrorMessage))
+                    {
+                        <div class="alert alert-danger mt-3">
+                            @ErrorMessage
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @if (ExtractedData.Any())
+            {
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6>Datos Extraídos</h6>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var kvp in ExtractedData)
+                        {
+                            <div class="mb-2">
+                                <strong>@kvp.Key:</strong> @kvp.Value
+                            </div>
+                        }
+                        <button class="btn btn-primary btn-sm mt-2" @onclick="ApplyExtractedData">
+                            Aplicar al Formulario
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

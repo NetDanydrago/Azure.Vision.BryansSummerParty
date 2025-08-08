@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Azure.DocumentIntelligence.IntegrationTest", "Azure.DocumentIntelligence.IntegrationTest\Azure.DocumentIntelligence.IntegrationTest.csproj", "{D903F8DA-78C7-4905-8277-32F8CD080921}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blazor.Client", "Blazor.Client\Blazor.Client.csproj", "{63175088-2723-4969-A1DE-2271112324FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Azure.VisionService.IntegrationTest", "Azure.VisionService.UnitTest\Azure.VisionService.IntegrationTest.csproj", "{F9A19748-C1D1-5F9C-3F34-BCBE53250F50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Azure.VisionServices", "Azure.VisionService\Azure.VisionServices.csproj", "{89C88E9C-D13C-7A73-BC1A-8BBD1D152EB7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Azure.DocumentIntelligence", "Azure.DocumentIntelligence\Azure.DocumentIntelligence.csproj", "{7F9FA7B6-2FC1-A98B-BD24-08177432D21D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D903F8DA-78C7-4905-8277-32F8CD080921}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D903F8DA-78C7-4905-8277-32F8CD080921}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D903F8DA-78C7-4905-8277-32F8CD080921}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D903F8DA-78C7-4905-8277-32F8CD080921}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63175088-2723-4969-A1DE-2271112324FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63175088-2723-4969-A1DE-2271112324FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63175088-2723-4969-A1DE-2271112324FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63175088-2723-4969-A1DE-2271112324FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9A19748-C1D1-5F9C-3F34-BCBE53250F50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9A19748-C1D1-5F9C-3F34-BCBE53250F50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9A19748-C1D1-5F9C-3F34-BCBE53250F50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9A19748-C1D1-5F9C-3F34-BCBE53250F50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{89C88E9C-D13C-7A73-BC1A-8BBD1D152EB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89C88E9C-D13C-7A73-BC1A-8BBD1D152EB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89C88E9C-D13C-7A73-BC1A-8BBD1D152EB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89C88E9C-D13C-7A73-BC1A-8BBD1D152EB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F9FA7B6-2FC1-A98B-BD24-08177432D21D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F9FA7B6-2FC1-A98B-BD24-08177432D21D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F9FA7B6-2FC1-A98B-BD24-08177432D21D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F9FA7B6-2FC1-A98B-BD24-08177432D21D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D903F8DA-78C7-4905-8277-32F8CD080921} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{F9A19748-C1D1-5F9C-3F34-BCBE53250F50} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {86843482-1D27-4A58-B52C-0157EBB9E44C}
+	EndGlobalSection
+EndGlobal
